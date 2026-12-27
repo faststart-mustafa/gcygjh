@@ -1,0 +1,1291 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fast Start — ابدأ مشروعك الرقمي في 24 ساعة</title>
+<meta name="description" content="Fast Start — تعلم واحترف مشروع بيع المنتجات الرقمية وابدأ في 24 ساعة فقط.">
+
+<!--
+  ⚠️ ملاحظة للمسوّق بالعمولة:
+  الحقل رقم (2) "نسبة اللهجة" كان فارغاً في القالب. تم استخدام مزج افتراضي ≈ 45% عراقي + 55% فصحى
+  في الأقسام القابلة للتكييف فقط (عنوان الهيرو الفرعي، قسم السر، قصة المؤسس، أجوبة الأسئلة الشائعة).
+  إذا رغبت بنسبة مختلفة، عدّل النصوص في الأقسام المذكورة أعلاه فقط.
+  روابط الأفلييت المستخدمة:
+  - الكورس الأساسي (37$): https://tekrams.com/product/e0cf93b4-ba0e-4bf1-a722-12ef1716aac9?ref=TKR-FUDGCZ
+  - الكورس المصغر (7$): https://tekrams.com/product/deec010c-5133-4ed3-8d38-67880953930c?ref=TKR-3DMGJJ
+  - واتساب: https://wa.me/9647858851752
+  - صورة المؤسس: https://yourimageshare.com/ib/ppaIsYMMyr.webp
+-->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+/* ==================== ROOT / PALETTE (derived from: أخضر غامق) ==================== */
+:root{
+  --primary:#1e9e5a;
+  --primary-2:#25c26e;
+  --primary-light:#5ee89b;
+  --primary-dark:#0b5c33;
+  --primary-soft:rgba(30,158,90,.13);
+  --primary-soft-2:rgba(30,158,90,.22);
+  --primary-border:rgba(30,158,90,.34);
+  --primary-glow:rgba(30,158,90,.55);
+
+  --bg:#040a06;
+  --bg-2:#07130c;
+  --card:rgba(255,255,255,.035);
+  --card-2:rgba(255,255,255,.055);
+  --card-border:rgba(255,255,255,.085);
+
+  --text:#eaf3ee;
+  --muted:#95ab9e;
+  --red:#ff6b6b;
+  --gold:#f2c94c;
+  --wa:#25d366;
+  --wa-2:#128c4b;
+
+  --radius:20px;
+  --radius-sm:14px;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;}
+body{
+  font-family:'Tajawal',system-ui,-apple-system,'Segoe UI',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.85;
+  overflow-x:hidden;
+  font-size:16px;
+  -webkit-font-smoothing:antialiased;
+}
+body::before{
+  content:"";
+  position:fixed;inset:0;z-index:-2;
+  background:
+    radial-gradient(900px 620px at 78% -8%, rgba(30,158,90,.20), transparent 62%),
+    radial-gradient(760px 560px at 12% 22%, rgba(37,194,110,.11), transparent 60%),
+    radial-gradient(900px 700px at 50% 108%, rgba(30,158,90,.14), transparent 62%),
+    linear-gradient(180deg,#040a06 0%,#050d08 45%,#040a06 100%);
+}
+body::after{
+  content:"";
+  position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background-image:radial-gradient(rgba(255,255,255,.028) 1px, transparent 1px);
+  background-size:34px 34px;
+  opacity:.5;
+}
+img{max-width:100%;display:block;}
+a{text-decoration:none;color:inherit;}
+button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit;}
+
+.wrap{max-width:920px;margin:0 auto;padding:0 18px;position:relative;}
+section{padding:76px 0;position:relative;}
+
+/* ==================== SHARED COMPONENTS ==================== */
+.badge{
+  display:inline-flex;align-items:center;gap:9px;
+  background:var(--primary-soft);
+  border:1px solid var(--primary-border);
+  color:var(--primary-light);
+  font-size:13.5px;font-weight:700;
+  padding:7px 16px;border-radius:999px;
+  margin-bottom:18px;
+  letter-spacing:.2px;
+}
+.badge .dot{
+  width:8px;height:8px;border-radius:50%;
+  background:var(--primary-2);
+  box-shadow:0 0 10px var(--primary-2),0 0 20px rgba(37,194,110,.55);
+  flex-shrink:0;
+}
+.badge.danger{background:rgba(255,107,107,.10);border-color:rgba(255,107,107,.35);color:#ffb3b3;}
+.badge.danger .dot{background:var(--red);box-shadow:0 0 10px var(--red),0 0 20px rgba(255,107,107,.5);}
+
+h1,h2,h3{line-height:1.45;font-weight:900;letter-spacing:-.2px;}
+h2{font-size:clamp(23px,4.6vw,33px);color:#fff;margin-bottom:14px;}
+.section-sub{color:var(--muted);font-size:15.5px;max-width:640px;margin-bottom:30px;}
+
+.card{
+  background:var(--card);
+  border:1px solid var(--card-border);
+  border-radius:var(--radius);
+  backdrop-filter:blur(8px);
+}
+
+/* ---- Buttons ---- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  font-weight:800;font-size:17px;
+  padding:16px 46px;border-radius:999px;
+  color:#03150c;
+  background:linear-gradient(135deg,var(--primary-light) 0%,var(--primary-2) 45%,var(--primary) 100%);
+  box-shadow:0 12px 34px rgba(30,158,90,.34), inset 0 1px 0 rgba(255,255,255,.35);
+  transition:transform .25s ease, box-shadow .25s ease, filter .25s ease;
+  position:relative;
+}
+.btn:hover{transform:translateY(-3px) scale(1.015);box-shadow:0 18px 44px rgba(30,158,90,.48), inset 0 1px 0 rgba(255,255,255,.4);filter:brightness(1.06);}
+.btn:active{transform:translateY(-1px) scale(.99);}
+
+@keyframes pulseGlow{
+  0%,100%{box-shadow:0 12px 34px rgba(30,158,90,.34), 0 0 0 0 rgba(30,158,90,.55), inset 0 1px 0 rgba(255,255,255,.35);}
+  55%{box-shadow:0 12px 34px rgba(30,158,90,.40), 0 0 0 16px rgba(30,158,90,0), inset 0 1px 0 rgba(255,255,255,.35);}
+}
+.btn.pulse{animation:pulseGlow 2.3s ease-out infinite;}
+
+/* ---- Fade-up reveal ---- */
+.fade-up{opacity:0;transform:translateY(26px);transition:opacity .7s cubic-bezier(.22,1,.36,1), transform .7s cubic-bezier(.22,1,.36,1);}
+.fade-up.in{opacity:1;transform:none;}
+
+/* ==================== 3.1 STICKY HEADER ==================== */
+#header{
+  position:fixed;top:0;right:0;left:0;z-index:900;
+  padding:11px 0;
+  transition:background .35s ease, backdrop-filter .35s ease, border-color .35s ease, padding .35s ease;
+  border-bottom:1px solid transparent;
+}
+#header.scrolled{
+  background:rgba(2,7,4,.96);
+  backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
+  border-bottom:1px solid rgba(30,158,90,.20);
+  padding:8px 0;
+}
+.header-inner{
+  max-width:1080px;margin:0 auto;padding:0 16px;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+}
+.header-offer{
+  display:flex;align-items:center;gap:8px;
+  font-size:13px;font-weight:700;color:#d7e9dd;
+  line-height:1.5;
+}
+.header-offer .hdot{
+  width:9px;height:9px;border-radius:50%;
+  background:var(--red);
+  box-shadow:0 0 10px var(--red),0 0 22px rgba(255,107,107,.65);
+  flex-shrink:0;
+  animation:redBlink 1.5s ease-in-out infinite;
+}
+@keyframes redBlink{0%,100%{opacity:1;}50%{opacity:.35;}}
+.header-offer b{color:var(--red);font-weight:900;}
+
+.header-cta{
+  flex-shrink:0;
+  background:linear-gradient(135deg,#0e6b3d,#1e9e5a 55%,#2fd07a);
+  color:#eafff2;
+  font-size:13.5px;font-weight:800;
+  padding:10px 20px;border-radius:999px;
+  border:1px solid rgba(94,232,155,.35);
+  box-shadow:0 6px 20px rgba(30,158,90,.35), inset 0 1px 0 rgba(255,255,255,.28);
+  transition:transform .22s ease, box-shadow .22s ease, filter .22s ease;
+  white-space:nowrap;
+}
+.header-cta:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(30,158,90,.5), inset 0 1px 0 rgba(255,255,255,.34);filter:brightness(1.08);}
+
+/* ==================== 3.2 HERO ==================== */
+.hero{padding:132px 0 72px;text-align:center;}
+.hero h1{
+  font-size:clamp(25px,5.6vw,42px);
+  color:#fff;
+  line-height:1.42;
+  margin:0 auto 20px;
+  max-width:860px;
+  min-height:2.9em;
+}
+#typed{color:#fff;}
+.type-cursor{
+  display:inline-block;
+  width:3px;height:.95em;
+  background:var(--primary-light);
+  margin-inline-start:4px;
+  vertical-align:-.12em;
+  border-radius:2px;
+  animation:blink 1s steps(2,start) infinite;
+  box-shadow:0 0 12px var(--primary-2);
+}
+@keyframes blink{to{opacity:0;}}
+
+.hero-sub{
+  color:var(--muted);
+  font-size:clamp(15px,3.4vw,18px);
+  max-width:720px;margin:0 auto 26px;
+  line-height:1.9;
+}
+.trust-bubbles{
+  display:flex;flex-wrap:wrap;justify-content:center;gap:10px;
+  margin-bottom:32px;
+}
+.tbubble{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--primary-soft);
+  border:1px solid var(--primary-border);
+  color:#d5ecdf;
+  font-size:13.5px;font-weight:700;
+  padding:8px 17px;border-radius:999px;
+}
+.tbubble i{color:var(--primary-light);font-size:12px;}
+.hero .btn{margin-bottom:16px;}
+.micro-note{
+  color:#7f9488;font-size:13px;font-weight:500;
+  display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;
+}
+.micro-note i{color:var(--primary-light);font-size:12px;}
+
+/* ==================== 3.3 SECRET SECTION ==================== */
+.secret .secret-card{
+  background:linear-gradient(160deg,rgba(30,158,90,.09),rgba(255,255,255,.02));
+  border:1px solid var(--primary-border);
+  border-radius:var(--radius);
+  padding:32px 28px;
+  position:relative;
+  overflow:hidden;
+}
+.secret .secret-card::before{
+  content:"";position:absolute;top:0;right:0;width:220px;height:220px;
+  background:radial-gradient(circle at top right, rgba(30,158,90,.22), transparent 68%);
+  pointer-events:none;
+}
+.secret p{color:#c6d9cd;font-size:16px;margin-bottom:16px;position:relative;}
+.secret p:last-child{margin-bottom:0;}
+.hl-primary{color:var(--primary-light);font-weight:900;}
+.hl-red{color:var(--red);font-weight:900;}
+.secret .final-line{
+  font-size:17px;font-weight:800;color:#e9fff3;
+  border-top:1px dashed rgba(30,158,90,.32);
+  padding-top:18px;
+}
+
+/* ==================== 3.4 MODULES ==================== */
+.modules-grid{display:grid;grid-template-columns:1fr;gap:16px;}
+.mod-card{
+  background:var(--card);
+  border:1px solid var(--card-border);
+  border-radius:var(--radius);
+  padding:20px 18px;
+  transition:transform .3s ease, border-color .3s ease, box-shadow .3s ease, background .3s ease;
+  position:relative;
+  overflow:hidden;
+}
+.mod-card::after{
+  content:"";position:absolute;inset-inline-start:0;top:0;bottom:0;width:3px;
+  background:linear-gradient(180deg,var(--primary-light),var(--primary));
+  opacity:.85;
+}
+.mod-card:hover{
+  transform:translateY(-5px);
+  border-color:var(--primary-border);
+  background:var(--card-2);
+  box-shadow:0 16px 40px rgba(0,0,0,.45), 0 0 26px rgba(30,158,90,.14);
+}
+.mod-head{display:flex;align-items:center;gap:13px;margin-bottom:12px;}
+.mod-icon{
+  width:50px;height:50px;flex-shrink:0;
+  border-radius:14px;
+  background:linear-gradient(140deg,var(--primary-soft-2),rgba(30,158,90,.06));
+  border:1px solid var(--primary-border);
+  display:flex;align-items:center;justify-content:center;
+  color:var(--primary-light);
+  font-size:19px;
+}
+.mod-num{
+  font-size:13px;font-weight:900;
+  color:var(--primary-light);
+  letter-spacing:.4px;
+  text-shadow:0 0 16px rgba(94,232,155,.35);
+}
+.mod-title{font-size:17px;font-weight:800;color:#fff;line-height:1.55;}
+.mod-bullets{display:flex;flex-direction:column;gap:8px;margin-top:14px;}
+.mod-bullets li{
+  list-style:none;
+  display:flex;align-items:flex-start;gap:9px;
+  background:rgba(30,158,90,.075);
+  border:1px solid rgba(30,158,90,.17);
+  border-radius:11px;
+  padding:9px 12px;
+  font-size:14px;color:#cfe3d7;line-height:1.65;
+  width:100%;
+}
+.mod-bullets li i{
+  color:var(--primary-2);
+  font-size:11px;
+  margin-top:7px;
+  flex-shrink:0;
+}
+
+/* ==================== 3.5 BONUSES ==================== */
+.bonus-grid{display:grid;grid-template-columns:1fr;gap:14px;}
+.bonus-card{
+  display:flex;align-items:center;gap:14px;
+  background:var(--card);
+  border:1px solid var(--card-border);
+  border-radius:var(--radius-sm);
+  padding:16px 16px;
+  transition:transform .28s ease, border-color .28s ease, background .28s ease;
+}
+.bonus-card:hover{transform:translateY(-4px);border-color:var(--primary-border);background:var(--card-2);}
+.bonus-ico{
+  width:44px;height:44px;flex-shrink:0;
+  border-radius:12px;
+  background:linear-gradient(140deg,rgba(242,201,76,.18),rgba(30,158,90,.10));
+  border:1px solid rgba(242,201,76,.28);
+  display:flex;align-items:center;justify-content:center;
+  color:var(--gold);font-size:17px;
+}
+.bonus-name{font-size:14.5px;font-weight:700;color:#e2f2e8;line-height:1.6;flex:1;}
+.bonus-price{
+  flex-shrink:0;
+  font-size:13.5px;font-weight:900;
+  color:var(--gold);
+  background:rgba(242,201,76,.10);
+  border:1px solid rgba(242,201,76,.28);
+  border-radius:999px;
+  padding:4px 12px;
+}
+
+/* ==================== 3.6 FOUNDER STORY ==================== */
+.founder-card{
+  background:linear-gradient(165deg,rgba(30,158,90,.10),rgba(255,255,255,.022));
+  border:1px solid var(--primary-border);
+  border-radius:var(--radius);
+  padding:30px 24px;
+}
+.founder-top{display:flex;align-items:center;gap:16px;margin-bottom:22px;}
+.founder-photo{
+  width:84px;height:84px;border-radius:50%;
+  object-fit:cover;
+  border:2px solid var(--primary-2);
+  box-shadow:0 0 0 6px rgba(30,158,90,.16), 0 0 34px var(--primary-glow);
+  flex-shrink:0;
+}
+.founder-label{font-size:15.5px;font-weight:900;color:#fff;}
+.founder-role{font-size:13px;color:var(--primary-light);font-weight:700;margin-top:2px;}
+.founder-body p{color:#c8dbd0;font-size:15.5px;margin-bottom:15px;}
+.founder-quote{
+  border-inline-start:3px solid var(--primary-2);
+  background:rgba(30,158,90,.09);
+  border-radius:0 14px 14px 0;
+  padding:16px 18px;
+  margin:20px 0;
+  font-size:15.5px;font-weight:700;color:#e2f7ea;
+  font-style:normal;
+  line-height:1.9;
+}
+.founder-more{max-height:0;overflow:hidden;transition:max-height .6s cubic-bezier(.22,1,.36,1);}
+.founder-more-inner{padding-top:4px;}
+.founder-toggle{
+  display:inline-flex;align-items:center;gap:9px;
+  margin-top:8px;
+  color:var(--primary-light);
+  font-size:14.5px;font-weight:800;
+  background:var(--primary-soft);
+  border:1px solid var(--primary-border);
+  padding:10px 22px;border-radius:999px;
+  transition:.25s ease;
+}
+.founder-toggle:hover{background:var(--primary-soft-2);transform:translateY(-2px);}
+.founder-toggle i{font-size:12px;transition:transform .3s ease;}
+.founder-toggle.open i{transform:rotate(180deg);}
+
+/* ==================== 3.7 PROOF ==================== */
+.proof-shot{
+  max-width:340px;margin:0 auto 26px;
+  border-radius:var(--radius);
+  overflow:hidden;
+  border:1px solid var(--primary-border);
+  background:rgba(0,0,0,.4);
+  box-shadow:0 20px 50px rgba(0,0,0,.55), 0 0 34px rgba(30,158,90,.16);
+  padding:8px;
+}
+.proof-shot img{width:100%;border-radius:14px;}
+.proof-headline{
+  font-size:clamp(17px,3.8vw,22px);
+  font-weight:900;color:#fff;
+  text-align:center;
+  max-width:760px;margin:0 auto 40px;
+  line-height:1.7;
+}
+.proof-headline span{color:var(--primary-light);}
+.proof-label{
+  font-size:15px;font-weight:800;color:var(--primary-light);
+  margin:0 0 16px;
+  display:flex;align-items:center;gap:9px;
+}
+.proof-label::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--primary-border),transparent);}
+.media-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:12px;
+  margin-bottom:38px;
+}
+.media-grid .m-item{
+  border-radius:var(--radius-sm);
+  overflow:hidden;
+  border:1px solid var(--card-border);
+  background:rgba(0,0,0,.35);
+  transition:transform .3s ease, border-color .3s ease, box-shadow .3s ease;
+}
+.media-grid .m-item:hover{
+  transform:translateY(-4px) scale(1.01);
+  border-color:var(--primary-border);
+  box-shadow:0 14px 34px rgba(0,0,0,.5), 0 0 22px rgba(30,158,90,.16);
+}
+.media-grid .m-item img{width:100%;height:100%;object-fit:cover;}
+
+.video-916{
+  position:relative;
+  width:100%;max-width:300px;
+  margin:0 auto;
+  aspect-ratio:9/16;
+  border-radius:var(--radius);
+  overflow:hidden;
+  border:1px solid var(--primary-border);
+  box-shadow:0 20px 50px rgba(0,0,0,.55), 0 0 30px rgba(30,158,90,.15);
+  background:#000;
+}
+.video-916 iframe{position:absolute;inset:0;width:100%;height:100%;border:0;}
+
+/* ==================== 3.8 GUARANTEE ==================== */
+.guarantee-card{
+  background:linear-gradient(160deg,rgba(30,158,90,.12),rgba(255,255,255,.02));
+  border:1px solid var(--primary-border);
+  border-radius:var(--radius);
+  padding:32px 24px;
+  text-align:center;
+  position:relative;
+  overflow:hidden;
+}
+.guarantee-card::before{
+  content:"";position:absolute;top:-60px;left:50%;transform:translateX(-50%);
+  width:280px;height:280px;border-radius:50%;
+  background:radial-gradient(circle, rgba(30,158,90,.22), transparent 68%);
+  pointer-events:none;
+}
+.guarantee-ico{
+  width:66px;height:66px;border-radius:50%;
+  margin:0 auto 18px;
+  background:linear-gradient(140deg,var(--primary-soft-2),rgba(30,158,90,.05));
+  border:1px solid var(--primary-border);
+  display:flex;align-items:center;justify-content:center;
+  color:var(--primary-light);font-size:26px;
+  box-shadow:0 0 28px rgba(30,158,90,.3);
+  position:relative;
+}
+.guarantee-card h3{font-size:clamp(19px,4vw,25px);color:#fff;margin-bottom:14px;position:relative;}
+.guarantee-card p{color:#c6dbcf;font-size:15.5px;max-width:700px;margin:0 auto;position:relative;}
+
+/* ==================== 3.9 COMPARISON TABLE ==================== */
+.compare-wrap{
+  border-radius:var(--radius);
+  overflow:hidden;
+  border:1px solid var(--card-border);
+  background:var(--card);
+}
+.crow{
+  display:grid;
+  grid-template-columns:0.85fr 1fr 1.15fr;
+  gap:0;
+  border-bottom:1px solid rgba(255,255,255,.06);
+}
+.crow:last-child{border-bottom:0;}
+.crow > div{
+  padding:14px 10px;
+  font-size:13.5px;
+  line-height:1.65;
+  display:flex;align-items:center;justify-content:center;text-align:center;
+}
+.crow.chead > div{
+  background:rgba(30,158,90,.14);
+  font-weight:900;font-size:13.5px;color:#e6fff0;
+  border-inline-start:1px solid rgba(30,158,90,.2);
+}
+.crow.chead > div:first-child{border-inline-start:0;}
+.crow > div:first-child{
+  font-weight:800;color:#dff1e6;
+  background:rgba(255,255,255,.025);
+  font-size:13px;
+}
+.crow .cother{color:#8fa396;}
+.crow .cother i{color:var(--red);}
+.crow .cfast{color:#c9ffdf;font-weight:700;background:rgba(30,158,90,.07);}
+.crow .cfast i{color:var(--primary-2);}
+.crow > div i{font-size:11px;margin-inline-end:5px;}
+
+.compare-note{
+  display:flex;align-items:center;gap:9px;
+  color:var(--primary-light);font-size:14px;font-weight:800;
+  margin-bottom:18px;
+}
+.compare-note i{font-size:13px;}
+
+/* ==================== 3.10 VALUE STACK ==================== */
+.stack-card{
+  background:linear-gradient(165deg,rgba(30,158,90,.10),rgba(255,255,255,.022));
+  border:1px solid var(--primary-border);
+  border-radius:var(--radius);
+  padding:26px 20px;
+}
+.stack-list{display:flex;flex-direction:column;gap:9px;margin-bottom:22px;}
+.stack-item{
+  display:flex;align-items:center;gap:11px;
+  background:rgba(255,255,255,.028);
+  border:1px solid rgba(255,255,255,.06);
+  border-radius:12px;
+  padding:11px 14px;
+  transition:.25s ease;
+}
+.stack-item:hover{background:rgba(30,158,90,.08);border-color:var(--primary-border);}
+.stack-item .s-ico{
+  width:26px;height:26px;flex-shrink:0;border-radius:8px;
+  background:var(--primary-soft);
+  border:1px solid var(--primary-border);
+  display:flex;align-items:center;justify-content:center;
+  color:var(--primary-light);font-size:11px;
+}
+.stack-item .s-name{flex:1;font-size:14px;color:#d3e7da;font-weight:600;line-height:1.6;}
+.stack-item .s-old{
+  flex-shrink:0;font-size:13.5px;font-weight:800;
+  color:#7d9084;text-decoration:line-through;
+  text-decoration-color:rgba(255,107,107,.7);
+  text-decoration-thickness:2px;
+}
+.stack-total{
+  text-align:center;
+  font-size:16px;font-weight:900;color:#fff;
+  padding:14px;
+  border-radius:14px;
+  background:rgba(30,158,90,.12);
+  border:1px dashed var(--primary-border);
+  margin-bottom:18px;
+}
+.stack-total span{color:var(--primary-light);font-size:19px;}
+
+.price-warning{
+  text-align:center;
+  font-size:14.5px;font-weight:800;
+  color:var(--red);
+  background:rgba(255,107,107,.09);
+  border:1px solid rgba(255,107,107,.28);
+  border-radius:12px;
+  padding:11px 14px;
+  margin-bottom:20px;
+  animation:warnPulse 2s ease-in-out infinite;
+}
+@keyframes warnPulse{0%,100%{opacity:1;}50%{opacity:.7;}}
+
+.price-big{
+  text-align:center;
+  font-size:clamp(46px,11vw,68px);
+  font-weight:900;
+  color:#fff;
+  line-height:1;
+  margin-bottom:6px;
+  text-shadow:0 0 42px rgba(94,232,155,.45);
+}
+.price-big small{font-size:.42em;color:var(--primary-light);font-weight:800;}
+.price-sub{text-align:center;color:var(--muted);font-size:13.5px;margin-bottom:22px;}
+.stack-cta{text-align:center;margin-bottom:16px;}
+.trust-mini{
+  display:flex;justify-content:center;flex-wrap:wrap;gap:8px;
+  font-size:12.5px;color:#93a89b;
+}
+.trust-mini span{
+  display:inline-flex;align-items:center;gap:6px;
+  background:rgba(255,255,255,.03);
+  border:1px solid rgba(255,255,255,.07);
+  border-radius:999px;
+  padding:5px 13px;
+}
+.trust-mini i{color:var(--primary-light);font-size:10px;}
+
+/* ==================== 3.11 MINI COURSE ==================== */
+.mini-card{
+  background:linear-gradient(165deg,rgba(30,158,90,.08),rgba(255,255,255,.02));
+  border:1px solid var(--card-border);
+  border-radius:var(--radius);
+  padding:28px 20px;
+}
+.mini-title{font-size:clamp(20px,4.4vw,26px);color:#fff;margin-bottom:12px;}
+.mini-sub{color:var(--muted);font-size:15px;margin-bottom:24px;line-height:1.9;}
+.mini-grid{display:grid;grid-template-columns:1fr;gap:11px;margin-bottom:22px;}
+.mini-feat{
+  display:flex;align-items:flex-start;gap:11px;
+  background:rgba(255,255,255,.028);
+  border:1px solid rgba(255,255,255,.06);
+  border-radius:12px;
+  padding:13px 14px;
+  font-size:14px;color:#cfe3d7;line-height:1.7;
+}
+.mini-feat i{color:var(--primary-2);font-size:13px;margin-top:7px;flex-shrink:0;}
+.mini-warn{
+  background:rgba(255,107,107,.08);
+  border:1px solid rgba(255,107,107,.28);
+  border-radius:14px;
+  padding:16px 16px;
+  margin-bottom:22px;
+}
+.mini-warn h4{
+  font-size:14.5px;font-weight:900;color:var(--red);
+  margin-bottom:9px;display:flex;align-items:center;gap:8px;
+}
+.mini-warn p{font-size:13.8px;color:#d9c2c2;line-height:1.85;}
+.mini-price{text-align:center;margin-bottom:20px;}
+.mini-price .lbl{font-size:13.5px;color:var(--muted);margin-bottom:4px;}
+.mini-price .val{font-size:clamp(38px,9vw,52px);font-weight:900;color:#fff;line-height:1;text-shadow:0 0 34px rgba(94,232,155,.4);}
+.mini-price .val small{font-size:.45em;color:var(--primary-light);}
+.mini-cta{text-align:center;}
+
+/* ==================== 3.12 FAQ ==================== */
+.faq-list{display:flex;flex-direction:column;gap:11px;}
+.faq-item{
+  background:var(--card);
+  border:1px solid var(--card-border);
+  border-radius:var(--radius-sm);
+  overflow:hidden;
+  transition:border-color .3s ease, background .3s ease;
+}
+.faq-item.open{border-color:var(--primary-border);background:var(--card-2);}
+.faq-q{
+  width:100%;
+  display:flex;align-items:center;justify-content:space-between;gap:14px;
+  padding:16px 18px;
+  text-align:start;
+  font-size:15px;font-weight:800;color:#e6f4ec;
+  line-height:1.65;
+}
+.faq-q i{
+  flex-shrink:0;font-size:13px;color:var(--primary-light);
+  transition:transform .35s ease;
+}
+.faq-item.open .faq-q i{transform:rotate(180deg);}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .45s cubic-bezier(.22,1,.36,1);}
+.faq-a-inner{
+  padding:0 18px 18px;
+  font-size:14.2px;color:var(--muted);line-height:1.95;
+}
+
+/* ==================== 3.13 WHATSAPP SECTION ==================== */
+.wa-section{text-align:center;padding:56px 0 20px;}
+.wa-section p{color:var(--muted);font-size:15px;margin-bottom:20px;}
+.wa-btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:11px;
+  font-size:16.5px;font-weight:900;
+  color:#03210f;
+  padding:16px 38px;border-radius:999px;
+  background:linear-gradient(135deg,#4ef08a,#25d366 45%,#128c4b);
+  box-shadow:0 12px 34px rgba(37,211,102,.4), inset 0 1px 0 rgba(255,255,255,.4);
+  transition:transform .25s ease, filter .25s ease, box-shadow .25s ease;
+  animation:waPulse2 2.3s ease-out infinite;
+}
+.wa-btn:hover{transform:translateY(-3px) scale(1.02);filter:brightness(1.07);}
+.wa-btn i{font-size:20px;}
+@keyframes waPulse2{
+  0%,100%{box-shadow:0 12px 34px rgba(37,211,102,.4), 0 0 0 0 rgba(37,211,102,.5), inset 0 1px 0 rgba(255,255,255,.4);}
+  55%{box-shadow:0 12px 34px rgba(37,211,102,.45), 0 0 0 16px rgba(37,211,102,0), inset 0 1px 0 rgba(255,255,255,.4);}
+}
+
+/* ==================== 3.14 FINAL DECISION CARD ==================== */
+.decision-wrap{padding:60px 0 40px;}
+.decision-card{
+  background:linear-gradient(165deg,rgba(30,158,90,.13),rgba(255,255,255,.025));
+  border:1px solid var(--primary-border);
+  border-radius:26px;
+  padding:38px 24px;
+  text-align:center;
+  position:relative;
+  overflow:hidden;
+  backdrop-filter:blur(10px);
+  box-shadow:0 24px 60px rgba(0,0,0,.5), 0 0 44px rgba(30,158,90,.14);
+}
+.decision-card::before{
+  content:"";position:absolute;top:-90px;left:50%;transform:translateX(-50%);
+  width:340px;height:340px;border-radius:50%;
+  background:radial-gradient(circle, rgba(30,158,90,.25), transparent 68%);
+  pointer-events:none;
+}
+.decision-card h2{position:relative;margin-bottom:20px;font-size:clamp(21px,4.6vw,29px);}
+.decision-card p{position:relative;color:var(--muted);font-size:15.5px;margin-bottom:16px;max-width:660px;margin-inline:auto;line-height:1.95;}
+.decision-hl{
+  position:relative;
+  font-size:clamp(18px,4vw,23px);
+  font-weight:900;
+  color:var(--primary-light);
+  margin:22px auto !important;
+  text-shadow:0 0 30px rgba(94,232,155,.35);
+}
+.decision-card .btn{position:relative;margin-top:12px;}
+
+/* ==================== 3.15 FOOTER ==================== */
+footer{
+  text-align:center;
+  padding:44px 18px 130px;
+  border-top:1px solid rgba(255,255,255,.055);
+  margin-top:20px;
+}
+.footer-brand{
+  font-size:21px;font-weight:900;
+  color:#fff;
+  margin-bottom:8px;
+  letter-spacing:.4px;
+}
+.footer-brand span{color:var(--primary-light);}
+footer p{color:#6f8277;font-size:12.8px;}
+
+/* ==================== FLOATING WHATSAPP ==================== */
+.wa-float{
+  position:fixed;
+  right:20px;bottom:20px;
+  width:58px;height:58px;
+  border-radius:50%;
+  background:linear-gradient(145deg,#4ef08a,#25d366 45%,#128c4b);
+  display:flex;align-items:center;justify-content:center;
+  color:#fff;font-size:27px;
+  z-index:1001;
+  box-shadow:0 10px 30px rgba(37,211,102,.45), inset 0 1px 0 rgba(255,255,255,.35);
+  animation:waFloatPulse 2.4s ease-out infinite;
+  transition:transform .25s ease;
+}
+.wa-float:hover{transform:scale(1.08);}
+@keyframes waFloatPulse{
+  0%,100%{box-shadow:0 10px 30px rgba(37,211,102,.45), 0 0 0 0 rgba(37,211,102,.55), inset 0 1px 0 rgba(255,255,255,.35);}
+  60%{box-shadow:0 10px 30px rgba(37,211,102,.5), 0 0 0 18px rgba(37,211,102,0), inset 0 1px 0 rgba(255,255,255,.35);}
+}
+
+/* ---- WA tooltip ---- */
+.wa-tooltip{
+  position:fixed;
+  right:20px;bottom:90px;
+  z-index:1002;
+  width:min(246px, calc(100vw - 44px));
+  background:rgba(8,16,12,.95);
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+  border:1px solid var(--primary-border);
+  border-radius:15px;
+  padding:13px 15px;
+  font-size:12.8px;
+  font-weight:700;
+  line-height:1.8;
+  color:#dcefe3;
+  box-shadow:0 0 26px rgba(30,158,90,.28), 0 14px 34px rgba(0,0,0,.55);
+  opacity:0;transform:translateY(12px) scale(.94);
+  pointer-events:none;
+  transition:opacity .35s ease, transform .35s cubic-bezier(.22,1,.36,1);
+}
+.wa-tooltip.show{opacity:1;transform:translateY(0) scale(1);pointer-events:auto;}
+.wa-tooltip::after{
+  content:"";
+  position:absolute;bottom:-7px;right:22px;
+  width:14px;height:14px;
+  background:rgba(8,16,12,.95);
+  border-inline-start:1px solid var(--primary-border);
+  border-bottom:1px solid var(--primary-border);
+  transform:rotate(-45deg);
+  border-radius:0 0 4px 0;
+}
+.wa-tooltip .tt-close{
+  position:absolute;top:6px;left:8px;
+  font-size:11px;color:#7b9084;
+  width:20px;height:20px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+}
+.wa-tooltip .tt-close:hover{color:#fff;background:rgba(255,255,255,.08);}
+
+/* ==================== SOCIAL PROOF TOAST (compact) ==================== */
+.toast{
+  position:fixed;
+  left:16px;
+  bottom:20px;
+  z-index:1000;
+  width:min(260px, calc(100vw - 108px));
+  background:rgba(8,16,12,.93);
+  backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
+  border:1px solid var(--primary-border);
+  border-radius:14px;
+  padding:9px 11px 11px;
+  box-shadow:0 0 20px rgba(30,158,90,.22), 0 10px 28px rgba(0,0,0,.55);
+  transform:translateX(-125%);
+  opacity:0;
+  pointer-events:none;
+  transition:transform .4s cubic-bezier(.22,1,.36,1), opacity .4s ease;
+  overflow:hidden;
+}
+.toast.show{transform:translateX(0);opacity:1;pointer-events:auto;}
+
+.toast-close{
+  position:absolute;top:6px;left:7px;
+  width:18px;height:18px;
+  border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:9px;color:#7b9084;
+  transition:.2s;
+}
+.toast-close:hover{color:#fff;background:rgba(255,255,255,.1);}
+
+.toast-top{display:flex;align-items:center;gap:8px;margin-bottom:7px;}
+.toast-avatar{
+  position:relative;
+  width:28px;height:28px;flex-shrink:0;
+  border-radius:50%;
+  background:linear-gradient(140deg,var(--primary-soft-2),rgba(30,158,90,.06));
+  border:1px solid var(--primary-border);
+  display:flex;align-items:center;justify-content:center;
+  color:var(--primary-light);
+  font-size:12px;
+}
+.toast-avatar .online{
+  position:absolute;bottom:-1px;left:-1px;
+  width:9px;height:9px;border-radius:50%;
+  background:#2fe06f;
+  border:2px solid rgba(8,16,12,.95);
+  box-shadow:0 0 7px #2fe06f;
+}
+.toast-info{min-width:0;flex:1;}
+.toast-name{
+  font-size:11.5px;font-weight:900;color:#fff;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  line-height:1.4;
+}
+.toast-verified{
+  display:inline-flex;align-items:center;gap:4px;
+  font-size:8.5px;font-weight:800;
+  color:var(--primary-light);
+  background:var(--primary-soft);
+  border:1px solid var(--primary-border);
+  border-radius:999px;
+  padding:1px 7px;
+  margin-top:2px;
+}
+.toast-verified i{font-size:7px;}
+
+.toast-text{
+  font-size:10.5px;font-weight:700;color:#d3e7da;
+  line-height:1.65;
+  margin-bottom:3px;
+}
+.toast-sub{
+  font-size:9px;color:#7d9084;font-weight:600;
+}
+
+.toast-progress{
+  position:absolute;bottom:0;right:0;left:0;
+  height:2px;
+  background:rgba(255,255,255,.06);
+}
+.toast-progress i{
+  display:block;height:100%;width:100%;
+  background:linear-gradient(90deg,var(--primary),var(--primary-light));
+  transform-origin:right center;
+  animation:toastBar 6.5s linear forwards;
+}
+@keyframes toastBar{from{transform:scaleX(1);}to{transform:scaleX(0);}}
+
+/* ==================== RESPONSIVE ==================== */
+@media (min-width:600px){
+  .modules-grid{grid-template-columns:1fr 1fr;}
+  .bonus-grid{grid-template-columns:1fr 1fr;}
+  .mini-grid{grid-template-columns:1fr 1fr;}
+  .media-grid{gap:16px;}
+}
+@media (max-width:520px){
+  section{padding:60px 0;}
+  .hero{padding:118px 0 58px;}
+  .header-offer{font-size:11.4px;}
+  .header-cta{font-size:12.4px;padding:9px 15px;}
+  .btn{font-size:15.5px;padding:15px 36px;}
+  .secret .secret-card,.founder-card,.stack-card,.mini-card,.decision-card,.guarantee-card{padding:24px 17px;}
+  .crow > div{font-size:11.6px;padding:11px 6px;}
+  .crow.chead > div{font-size:11.6px;}
+  .crow > div:first-child{font-size:11.4px;}
+  .mod-icon{width:46px;height:46px;font-size:17px;}
+  .founder-photo{width:74px;height:74px;}
+  .toast{padding:8px 10px 10px;}
+}
+@media (max-width:360px){
+  .header-offer{font-size:10.6px;}
+  .header-cta{font-size:11.6px;padding:8px 13px;}
+}
+</style>
+</head>
+<body>
+
+<!-- ==================== 3.1 STICKY HEADER ==================== -->
+<header id="header">
+  <div class="header-inner">
+    <div class="header-offer">
+      <span class="hdot"></span>
+      <span>عرض خاص لأول 10 أشخاص لفترة محدودة — <b>خصم 70%</b></span>
+    </div>
+    <a class="header-cta" href="https://tekrams.com/product/e0cf93b4-ba0e-4bf1-a722-12ef1716aac9?ref=TKR-FUDGCZ" target="_blank" rel="noopener">انضم الآن ←</a>
+  </div>
+</header>
+
+<!-- ==================== 3.2 HERO ==================== -->
+<section class="hero">
+  <div class="wrap">
+    <div class="badge fade-up"><span class="dot"></span> طريقك لأول 10,000$</div>
+
+    <h1 class="fade-up"><span id="typed"></span><span class="type-cursor" id="cursor"></span></h1>
+
+    <p class="hero-sub fade-up">
+      اكتشف السر اللي راح يعلّمك شلون تستغل الذكاء الاصطناعي حتى تبدأ مشروعك الرقمي بأقل تكلفة وبدون أي خبرة سابقة، خطوة بخطوة.
+    </p>
+
+    <div class="trust-bubbles fade-up">
+      <span class="tbubble"><i class="fa-solid fa-check"></i> بدون رأس مال</span>
+      <span class="tbubble"><i class="fa-solid fa-check"></i> بدون خبرة سابقة</span>
+      <span class="tbubble"><i class="fa-solid fa-check"></i> هاتفك يكفي</span>
+    </div>
+
+    <div class="fade-up">
+      <a class="btn pulse cta-main" href="https://tekrams.com/product/e0cf93b4-ba0e-4bf1-a722-12ef1716aac9?ref=TKR-FUDGCZ" target="_blank" rel="noopener">انضم الآن ←</a>
+    </div>
+
+    <p class="micro-note fade-up">
+      <i class="fa-solid fa-lock"></i> دفع آمن ومشفّر <span style="opacity:.4">•</span> ضمان استرجاع 7 أيام
+    </p>
+  </div>
+</section>
+
+<!-- ==================== 3.3 SECRET SECTION ==================== -->
+<section class="secret">
+  <div class="wrap">
+    <div class="badge danger fade-up"><span class="dot"></span> الحقيقة</div>
+    <h2 class="fade-up">سر يجب أن تعرفه</h2>
+
+    <div class="secret-card fade-up">
+      <p>لاحظت شي عند كثير من الناس اللي عندهم مشاريع على الإنترنت.</p>
+      <p>كل واحد منهم ينصحك بطريقة معينة للربح من الإنترنت، وهو بنفسه يكسب المال من طريقة ومشروع ثاني.</p>
+      <p>أغلبهم يكسبون من صناعة المحتوى وبيع المنتجات الرقمية (كورسات وكتب رقمية)، بينما ينصحونك أنت تكسب المال من الدروب شيبينغ أو التداول وغيرها.</p>
+      <p class="hl-primary" style="font-size:17.5px;">في Fast Start، نحن على العكس تمامًا.</p>
+      <p class="final-line">
+        نحن سنعلمك مشروعًا نحن نكسب منه، ونعلمك كيف تسير في طريق نجحنا فيه بالتفصيل، وعلمناه لأكثر من
+        <span class="hl-red">50 شخصاً</span> من جميع <span class="hl-red">الدول العربية</span>.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 3.4 8 MODULES ==================== -->
+<section class="modules">
+  <div class="wrap">
+    <div class="badge fade-up"><span class="dot"></span> المسار</div>
+    <h2 class="fade-up">ماذا ستتعلم في Fast Start؟</h2>
+    <p class="section-sub fade-up">8 وحدات متكاملة تأخذك من الصفر إلى مشروع رقمي جاهز للربح.</p>
+
+    <div class="modules-grid">
+
+      <article class="mod-card fade-up">
+        <div class="mod-head">
+          <div class="mod-icon"><i class="fa-solid fa-brain"></i></div>
+          <div class="mod-num">الوحدة 01</div>
+        </div>
+        <h3 class="mod-title">بناء عقلية النجاح (كيف يفكر صانع المحتوى المحترف).</h3>
+        <ul class="mod-bullets">
+          <li><i class="fa-solid fa-check"></i> التخلص من عقلية الانتظار والبدء فوراً</li>
+          <li><i class="fa-solid fa-check"></i> الفرق بين الهواية والمشروع الحقيقي</li>
+          <li><i class="fa-solid fa-check"></i> روتين يومي بسيط يوصلك للنتيجة</li>
+        </ul>
+      </article>
+
+      <article class="mod-card fade-up">
+        <div class="mod-head">
+          <div class="mod-icon"><i class="fa-solid fa-bullseye"></i></div>
+          <div class="mod-num">الوحدة 02</div>
+        </div>
+        <h3 class="mod-title">اختيار أفضل مجال مربح (كيف تختار مجالاً مريحاً).</h3>
+        <ul class="mod-bullets">
+          <li><i class="fa-solid fa-check"></i> معايير المجال المربح والمستدام</li>
+          <li><i class="fa-solid fa-check"></i> اختيار مجال يناسب شخصيتك ووقتك</li>
+          <li><i class="fa-solid fa-check"></i> تجنّب المجالات المشبعة والخادعة</li>
+        </ul>
+      </article>
+
+      <article class="mod-card fade-up">
+        <div class="mod-head">
+          <div class="mod-icon"><i class="fa-solid fa-user-gear"></i></div>
+          <div class="mod-num">الوحدة 03</div>
+        </div>
+        <h3 class="mod-title">إنشاء حسابات احترافية (تصميم الصور والبايو والمظهر).</h3>
+        <ul class="mod-bullets">
+          <li><i class="fa-solid fa-check"></i> إنشاء صورة بروفايل احترافية</li>
+          <li><i class="fa-solid fa-check"></i> كتابة بايو يحوّل الزائر إلى متابع</li>
+          <li><i class="fa-solid fa-check"></i> تجهيز الحساب من الصفر بالشكل الصحيح</li>
+        </ul>
+      </article>
+
+      <article class="mod-card fade-up">
+        <div class="mod-head">
+          <div class="mod-icon"><i class="fa-solid fa-arrow-trend-up"></i></div>
+          <div class="mod-num">الوحدة 04</div>
+        </div>
+        <h3 class="mod-title">استراتيجيات نمو الحسابات (استراتيجيات النمو والقنوات).</h3>
+        <ul class="mod-bullets">
+          <li><i class="fa-solid fa-check"></i> استراتيجيات نمو مجانية وفعّالة</li>
+          <li><i class="fa-solid fa-check"></i> استخدام القنوات لجلب متابعين حقيقيين</li>
+          <li><i class="fa-solid fa-check"></i> بناء ثقة الجمهور بسرعة</li>
+        </ul>
+      </article>
+
+      <article class="mod-card fade-up">
+        <div class="mod-head">
+          <div class="mod-icon"><i class="fa-solid fa-cube"></i></div>
+          <div class="mod-num">الوحدة 05</div>
+        </div>
+        <h3 class="mod-title">إنشاء وبيع المنتجات الرقمية (إنشاء منتج بالذكاء الاصطناعي).</h3>
+        <ul class="mod-bullets">
+          <li><i class="fa-solid fa-check"></i> تحويل فكرة إلى منتج رقمي جاهز</li>
+          <li><i class="fa-solid fa-check"></i> استخدام الذكاء الاصطناعي في الإنتاج</li>
+          <li><i class="fa-solid fa-check"></i> تسعير المنتج وطرحه في السوق</li>
+        </ul>
+      </article>
+
+      <article class="mod-card fade-up">
+        <div class="mod-head">
+          <div class="mod-icon"><i class="fa-solid fa-store"></i></div>
+          <div class="mod-num">الوحدة 06</div>
+        </div>
+        <h3 class="mod-title">إنشاء متجر إلكتروني وصفحات هبوط (متجر كامل مع بوابات دفع).</h3>
+        <ul class="mod-bullets">
+          <li><i class="fa-solid fa-check"></i> إنشاء متجر إلكتروني خلال ساعات</li>
+          <li><i class="fa-solid fa-check"></i> ربط بوابات الدفع وحل مشاكلها</li>
+          <li><i class="fa-solid fa-check"></i> تصميم صفحة هبوط تبيع فعلاً</li>
+        </ul>
+      </article>
+
+      <article class="mod-card fade-up">
+        <div class="mod-head">
+          <div class="mod-icon"><i class="fa-solid fa-bullhorn"></i></div>
+          <div class="mod-num">الوحدة 07</div>
+        </div>
+        <h3 class="mod-title">أسرار التسويق بالمحتوى (الاستراتيجية الثلاثية لتحويل أي شخص).</h3>
+        <ul class="mod-bullets">
+          <li><i class="fa-solid fa-check"></i> المحتوى الذي يجذب الجمهور المناسب</li>
+          <li><i class="fa-solid fa-check"></i> الرسائل التي تبني الثقة</li>
+          <li><i class="fa-solid fa-check"></i> العرض الذي يدفع للشراء</li>
+        </ul>
+      </article>
+
+      <article class="mod-card fade-up">
+        <div class="mod-head">
+          <div class="mod-icon"><i class="fa-solid fa-film"></i></div>
+          <div class="mod-num">الوحدة 08</div>
+        </div>
+        <h3 class="mod-title">مونتاج الفيديوهات (ثلاثة أساليب مختلفة، إحداها بدون إظهار الوجه).</h3>
+        <ul class="mod-bullets">
+          <li><i class="fa-solid fa-check"></i> ثلاثة أساليب مونتاج مختلفة</li>
+          <li><i class="fa-solid fa-check"></i> المونتاج بدون إظهار الوجه</li>
+          <li><i class="fa-solid fa-check"></i> أدوات مجانية تسرّع العمل</li>
+        </ul>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 3.5 BONUSES ==================== -->
+<section class="bonuses">
+  <div class="wrap">
+    <div class="badge fade-up"><span class="dot"></span> قيمة إضافية</div>
+    <h2 class="fade-up">هدايا وحلول ومميزات مدفوعة مجاناً (قيمة تتجاوز 665$).</h2>
+
+    <div class="bonus-grid">
+      <div class="bonus-card fade-up">
+        <div class="bonus-ico"><i class="fa-solid fa-credit-card"></i></div>
+        <div class="bonus-name">حل طرق الدفع في الدول المحظورة</div>
+        <div class="bonus-price">120$</div>
+      </div>
+      <div class="bonus-card fade-up">
+        <div class="bonus-ico"><i class="fa-solid fa-map"></i></div>
+        <div class="bonus-name">خريطة النجاح الشاملة (نظام الكورس)</div>
+        <div class="bonus-price">90$</div>
+      </div>
+      <div class="bonus-card fade-up">
+        <div class="bonus-ico"><i class="fa-solid fa-lightbulb"></i></div>
+        <div class="bonus-name">دليل اختيار المنتج + 50 فكرة جاهزة</div>
+        <div class="bonus-price">55$</div>
+      </div>
+      <div class="bonus-card fade-up">
+        <div class="bonus-ico"><i class="fa-solid fa-robot"></i></div>
+        <div class="bonus-name">حزمة 25 برومبت لتطبيق الدروس</div>
+        <div class="bonus-price">99$</div>
+      </div>
+      <div class="bonus-card fade-up">
+        <div class="bonus-ico"><i class="fa-solid fa-layer-group"></i></div>
+        <div class="bonus-name">مهارة واحدة – مصادر دخل متعددة</div>
+        <div class="bonus-price">60$</div>
+      </div>
+      <div class="bonus-card fade-up">
+        <div class="bonus-ico"><i class="fa-solid fa-scissors"></i></div>
+        <div class="bonus-name">حزمة المونتاج الشاملة (شرح المونتاج بجميع أشكاله)</div>
+        <div class="bonus-price">58$</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 3.6 FOUNDER STORY ==================== -->
+<section class="founder">
+  <div class="wrap">
+    <div class="badge fade-up"><span class="dot"></span> قصتي</div>
+
+    <div class="founder-card fade-up">
+      <div class="founder-top">
+        <img class="founder-photo" src="https://yourimageshare.com/ib/ppaIsYMMyr.webp" alt="مؤسس Fast Start" loading="lazy">
+        <div>
+          <div class="founder-label">مؤسس Fast Start</div>
+          <div class="founder-role">صانع محتوى ومدرّب مشاريع رقمية</div>
+        </div>
+      </div>
+
+      <div class="founder-body">
+        <p>اسمع يا خوي، أنا كنت بمكانك بالضبط. كنت دايماً أشاهد فيديوهات ترفيهية وأضيّع وقتي كله. ويوم ورا يوم، بديت أشاهد فيديوهات تطوير الذات والربح من الإنترنت أكثر وأكثر.</p>
+        <p>جرّبت كل شيء: بيع الخدمات، التداول، الدروب شيبينغ. <strong style="color:#fff;">وكل طريقة فشلت فيها.</strong></p>
+
+        <div class="founder-quote">
+          "بعد سنوات من المحاولة، سألت نفسي سؤالاً غيّر حياتي: كيف يربح أغلب المليونيرات على الإنترنت فعلاً؟"
+        </div>
+
+        <div class="founder-more" id="founderMore">
+          <div class="founder-more-inner">
+            <p>الجواب كان صادماً: أغلبهم يربحون من بيع المنتجات الرقمية وصناعة المحتوى. مو من التداول، ولا من الدروب شيبينغ، ولا من أي طريقة ثانية.</p>
+            <p>ركّزت على هذا الطريق. أتقنت صناعة المحتوى، وتعلّمت كيف أصنع منتجات رقمية تبيع. وبعدها وثّقت كل شيء بنظام واحد — هذا النظام هو Fast Start. وسوّيت كذلك النظام المصغر للأشخاص اللي إمكانياتهم صعبة، مع تحدي 14 يوم كبداية لكم حتى تتقنون هذا المشروع وتربحون منه.</p>
+            <p>اليوم أشاركك نفس الأسرار والاستراتيجيات التي أوصلتني إلى هنا. بدون كلام نظري، وبدون حشو — فقط اللي يعمل فعلاً ونجح معي ومع الـ50 شخص، ومع أكثر من 50 شخص اللي دربتهم في هذا الكورس.</p>
+          </div>
+        </div>
+
+        <button class="founder-toggle" id="founderToggle" type="button">
+          <span id="founderToggleText">اقرأ المزيد</span>
+          <i class="fa-solid fa-chevron-down"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 3.7 STUDENT PROOF & RESULTS ==================== -->
+<section class="proof">
+  <div class="wrap">
+    <div class="badge fade-up"><span class="dot"></span> إثباتات حقيقية</div>
+    <h2 class="fade-up">شوف بعينك.. نتائج حقيقية في وقت قياسي!</h2>
+
+    <div class="proof-shot fade-up">
+      <img src="https://yourimageshare.com/ib/5GF3GnWNmz.jpg" alt="إثبات نتيجة من داخل الكورس" loading="lazy">
+    </div>
+
+    <p class="proof-headline fade-up">
+      8 أيام أكمل مقاطع التحدي، واستخدم خطة الـ <span>14 يوم</span>، ووصل النتيجة وأول ربح خلال أقل من <span>20 يوم</span> (فترة تعلم وتطبيق).
+    </p>
+
+    <div class="proof-label fade-up"><i class="fa-solid fa-box-open"></i> المنتجات المنجزة</div>
+    <div class="media-grid fade-up">
+      <div class="m-item"><img src="https://i.8upload.com/image/6104116d21ac4944/img-20261122-wa0003.jpg" alt="منتج منجز 1" loading="lazy"></div>
+      <div class="m-item"><img src="https://i.8upload.com/image/62a40cafed5b7a5d/screenshot_.jpg" alt="منتج منجز 2" loading="lazy"></div>
+      <div class="m-item"><img src="https://i.8upload.com/image/c3e46fed57e1ec28/screenshot_.jpg" alt="منتج منجز 3" loading="lazy"></div>
+      <div class="m-item"><img src="https://i.8upload.com/image/727a011be573b473/screenshot_.jpg" alt="منتج منجز 4" loading="lazy"></div>
+    </div>
+
+    <div class="proof-label fade-up"><i class="fa-solid fa-star"></i> تقييمات الطلاب</div>
+    <div class="media-grid fade-up">
+      <div class="m-item"><img src="https://i.8upload.com/image/6595efcd80f52ee2/screenshot_.jpg" alt="تقييم طالب 1" loading="lazy"></div>
+      <div class="m-item"><img src="https://i.8upload.com/image/11a99628d9fdc80e/screenshot_.jpg" alt="تقييم طالب 2" loading="lazy"></div>
+      <div class="m-item"><img src="https://i.8upload.com/image/3d273c638a6f2193/screenshot_.jpg" alt="تقييم طالب 3" loading="lazy"></div>
+      <div class="m-item"><img src="https://yourimageshare.com/ib/eSX2qEn9FG.jpg" alt="تقييم طالب 4" loading="lazy"></div>
+    </div>
+
+    <div class="video-916 fade-up">
+      <iframe src="https://www.youtube.com/embed/eKOD-4_uO90" title="فيديو نتيجة طالب" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 3.8 GUARANTEE ==================== -->
+<section class="guarantee">
+  <div class="wrap">
+    <div class="badge fade-up"><span class="dot"></span> صفر مخاطرة</div>
+
+    <div class="guarantee-card fade-up">
+      <div class="guarantee-ico"><i class="fa-solid fa-shield-halved"></i></div>
+      <h3>ضمان 7 أيام (صفر مخاطرة).</h3>
+      <p>إذا دخلت الكورس، وطبقت الخطوات، وما صار عندك خلال 7 أيام مشروع رقمي متكامل (منتج جاهز للبيع + حساب إنستغرام مهيأ)، ترجع لك أموالك كاملة، بدون أي نقاش. النتيجة مضمونة، أو فلوسك ترجعلك.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 3.9 COMPARISON TABLE ==================== -->
+<section class="compare">
+  <div class="wrap">
+    <div class="badge fade-up"><span class="dot"></span> قارن بنفسك</div>
+    <h2 class="fade-up">باقي الكورسات VS Fast Start</h2>
+
+    <div class="compare-note fade-up">
+      <i class="fa-solid fa-circle-check"></i> هذا النظام والكورس مجرب على أكثر من 50 شخص
+    </div>
+
+    <div class="compare-wrap fade-up">
+      <div class="crow chead">
+        <div>المقارنة</div>
+        <div>باقي الكورسات</div>
+        <div>Fast Start</div>
+      </div>
+
+      <div class="crow">
+        <div>الخبرة</div>
+        <div class="cother"><i class="fa-solid fa-xmark"></i> معلومات نظرية فقط</div>
+        <div class="cfast"><i class="fa-solid fa-check"></i> خبرة واقعية وتجربة عملية</div>
+      </div>
+
+      <div class="crow">
+        <div>المحتوى</div>
+        <div class="cother"><i class="fa-solid fa-xmark"></i> فيديوهات مبعثرة بدون ترتيب</div>
+        <div class="cfast"><i class="fa-solid fa-check"></i> نظام متكامل خطوة بخطوة</div>
+      </div>
+
+      <div class="crow">
+        <div>التطبيق</div>
+        <div class="cother"><i class="fa-solid fa-xmark"></i> تتفرج وتنسى</div>
+        <div class="cfast"><i class="fa-solid fa-check"></i> تطبيق عملي مع نماذج جاهزة</div>
+      </div>
+
+      <div class="crow">
+        <div>الوقت</div>
+        <div class="cother"><i class="fa-solid fa-xmark"></i> شهور من التشتت</div>
+        <div class="cfast"><i class="fa-solid fa-check"></i> تبدأ في 24 ساعة فقط</div>
+      </div>
+
+      <div class="crow">
+        <div>السعر</div>
+        <div class="cother"><i class="fa-solid fa-xmark"></i> مئات الدولارات</div>
+        <div class="cfast"><i class="fa-solid fa-check"></i> 37$ فقط لفترة محدودة</div>
+      </div>
+
+      <div class="crow">
+        <div>المجتمع</div>
+        <div class="cother"><i class="fa-solid fa-xmark"></i> بدون دعم</div>
+        <div class="cfast"><i class="fa-solid fa-check"></i> مجتمع خاص ودعم مباشر</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 3.10 VALUE STACK — $37 ==================== -->
+<section class="stack">
+  <div class="wrap">
+    <div class="badge fade-up"><span class="dot"></span> العرض الحالي</div>
+    <h2 class="fade-up">كل هذا ستحصل عليه اليوم مقابل 37$ فقط</h2>
+
+    <div class="stack-card fade-up">
+      <div class="stack-list">
+        <div class="stack-item"><span class="s-ico"><i class="fa-solid fa-graduation-cap"></i></span><span class="s-name">الكورس الأساسي الكامل — 8 وحدات متكاملة</span><span class="s-old">190$</span></div>
+        <div class="stack-item"><span class="s-ico"><i class="fa-solid fa-map"></i></span><span class="s-name">خريطة النجاح الشاملة (نظام الكورس)</span><span class="s-old">60$</span></div>
+        <div class="stack-item"><span class="s-ico"><i class="fa-solid fa-credit-card"></i></span><span class="s-name">حل طرق الدفع في الدول المحظورة</span><span class="s-old">40$</span></div>
+        <div class="stack-item"><span class="s-ico"><i class="fa-solid fa-lightbulb"></i></span><span class="s-name">دليل اختيار المنتج + 50 فكرة جاهزة</span><span class="s-old">35$</span></div>
+        <div class="stack-item"><span class="s-ico"><i class="fa-solid fa-robot"></i></span><span class="s-name">حزمة 25 برومبت لتطبيق الدروس</span><span class="s-old">35$</span></div>
+        <div class="stack-item"><span class="s-ico"><i class="fa-solid fa-layer-group"></i></span><span class="s-name">مهارة واحدة – مصادر دخل متعددة</span><span class="s-old">30$</span></div>
+        <div class="stack-item"><span class="s-ico"><i class="fa-solid fa-scissors"></i></span><span class="s-name">حزمة المونتاج الشاملة</span><span class="s-old">30$</span></div>
+        <div class="stack-item"><span class="s-ico"><i class="fa-solid fa-file-lines"></i></span><span class="s-name">قوالب صفحات هبوط جاهزة للاستخدام</span><span class="s-old">25$</span></div>
+        <div class="stack-item"><span class="s-ico"><i class="fa-solid fa-users"></i></span><span class="s-name">مجتمع خاص ودعم مباشر</span><span class="s-old">20$</span></div>
+        <div class="stack-item"><span class="s-ico"><i class="fa-solid fa-infinity"></i></span><span class="
